@@ -6,4 +6,4 @@ Before installing, you must install R or [Rstudio](https://www.rstudio.com/), [d
     library(QualtricsTools)
     QualtricsTools::app()
 
-The QualtricsAutomation Shiny app should now be running! Enjoy!
+The QualtricsTools Shiny app should now be running! Enjoy!
