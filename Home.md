@@ -1,1 +1,30 @@
-Welcome to the qualtrics-R-package wiki!
+Welcome to the QualtricsTools wiki!
+
+Please refer to some of the other guides in this wiki for purpose-specific instructions. Here, I'll give some example code and functions that one might find helpful. 
+
+#### Generating a Report
+
+    survey <- ask_for_qsf()
+    responses <- ask_for_csv()
+    blocks <- blocks_from_survey(survey)
+    questions <- questions_from_survey(survey)
+    questions <- remove_trash_questions(questions, blocks)
+    questions <- clean_question_text(questions)
+    questions <- human_readable_qtype(questions)
+    blocks <- remove_trash_blocks(blocks)
+    questions <- link_responses_to_questions(questions, responses)
+    questions <- generate_results(questions)
+    blocks <- questions_into_blocks(questions, blocks)
+    results_tables <- tabelize_blocks(blocks)
+    docx_path <- html_to_docx(results_tables)
+
+The above code block is how one would go from start to finish manually using the package's functions to create a docx file containing the results tables for the survey. Of course the Shiny app included handles this automatically for you, but it's nice to see the sequence of events. 
+
+Remember, you can use `?QualtricsTools::function_name_goes_here` to get the package's documentation for a specific function.
+
+#### Some functions I find very useful
+
+- `get_setup` -- This function takes a couple different optional parameters, but the point is that it will ask you for the QSF, the CSV, automatically process them, and place the output in the global scope in R. 
+- `create_question_dictionary` -- This function creates a data frame of a list of questions, with their text, question types and other information. 
+- `uncodeable_question_dictionary` -- This creates a question dictionary for only the questions that were not automatically processed. This has been useful for me in debugging the package as I've built it, and also in knowing what's missing from the output. There's a wiki entry on this, check it out!
+- `lean_responses` -- This function reshapes the responses into data where each row corresponds to an individual response, and each of the columns are descriptions of the question. This is really helpful for getting the data into a useable format for working in software like Tableau. 
