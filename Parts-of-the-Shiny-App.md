@@ -4,9 +4,13 @@
 
 # Results Tables
 
+![results tables](http://i.imgur.com/MFQeUPP.png)
+
 this wiki is under development.
 
 # Question Dictionary 
+
+![question dictionary](http://i.imgur.com/u55Huv7.png)
 
 this wiki is under development.
 
