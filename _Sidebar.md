@@ -18,6 +18,7 @@ Question Results Generation
   - Likert Matrix Single Answer
   - Likert Matrix Multiple Answer
   - Side-by-Side Questions
+  - Text Appendices
 
 [[Reshaping Responses for Tableau]]
 
