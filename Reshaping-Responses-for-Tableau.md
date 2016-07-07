@@ -1,6 +1,6 @@
 Tableau significantly prefers long and lean data to bulky wide data. To translate the data that Qualtrics exports to data better suited for insights, there are three functions in the QualtricsTools package here to help. 
 
-(If you're using Insights, use headerrows=3. If you're using legacy data, use headerrows=2). 
+(If you're using Insights, use `headerrows=3`. If you're using legacy data, use `headerrows=2`). 
 Here, we're going to write the output to an XLS workbook. If you don't have WriteXLS, install it with `install.packages("WriteXLS")`. 
 
     library(QualtricsTools)
