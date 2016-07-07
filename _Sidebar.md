@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Example Usage]]
+[[Example Output]]
 
 [[Installing and Running the Shiny App]]
 
