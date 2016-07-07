@@ -1,5 +1,7 @@
 # The Sidebar
 
+![the sidebar](http://i.imgur.com/D7GSPcO.png)
+
 # Results Tables
 
 this wiki is under development.
