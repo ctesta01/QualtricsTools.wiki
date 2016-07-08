@@ -7,3 +7,5 @@ Before installing, you must install R or [Rstudio](https://www.rstudio.com/), [d
     QualtricsTools::app()
 
 The QualtricsTools Shiny app should now be running! Enjoy!
+
+To update, you can always run `devtools::install_github("ctesta01/QualtricsTools")` again. 
