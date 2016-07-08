@@ -2,7 +2,16 @@ Welcome to the QualtricsTools wiki!
 
 Please refer to some of the other guides in this wiki for purpose-specific instructions. Here, I'll give some example code and functions that one might find helpful. 
 
-#### Generating a Report
+#### Installing and Running the Shiny App
+Before installing, you must install R or Rstudio, devtools, and Pandoc. Follow the previous links, and there are directions on each page on how to install them. After installing each of these, run the following commands in R:
+
+    devtools::install_github("ctesta01/QualtricsTools")
+    library(QualtricsTools)
+    QualtricsTools::app()
+
+The QualtricsTools Shiny app should now be running! Enjoy!
+
+#### Manually Generating a Report
 
     survey <- ask_for_qsf()
     responses <- ask_for_csv()
@@ -22,9 +31,8 @@ The above code block is how one would go from start to finish manually using the
 
 Remember, you can use `?QualtricsTools::function_name_goes_here` to get the package's documentation for a specific function.
 
-#### Some functions I find very useful
+#### Most Helpful Functions
 
 - `get_setup` -- This function takes a couple different optional parameters, but the point is that it will ask you for the QSF, the CSV, automatically process them, and place the output in the global scope in R. 
-- `create_question_dictionary` -- This function creates a data frame of a list of questions, with their text, question types and other information. 
 - `uncodeable_question_dictionary` -- This creates a question dictionary for only the questions that were not automatically processed. This has been useful for me in debugging the package as I've built it, and also in knowing what's missing from the output. There's a wiki entry on this, check it out!
 - `lean_responses` -- This function reshapes the responses into data where each row corresponds to an individual response, and each of the columns are descriptions of the question. This is really helpful for getting the data into a useable format for working in software like Tableau. 
