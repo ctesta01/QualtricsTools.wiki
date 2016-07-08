@@ -7,19 +7,8 @@
 [[Usage Requirements]]
 
 [[Parts of the Shiny App]]
-- The Sidebar
-- Results Tables
-- Question Dictionary
-- Text Appendices
-- Display Logic
 
-Question Results Generation
-- Multiple Choice Single Answer
-- Multiple Choice Multiple Answer
-- Likert Matrix Single Answer
-- Likert Matrix Multiple Answer
-- Side-by-Side Questions
-- Text Appendices
+[[Question Results Generation]]
 
 [[Reshaping Responses for Tableau]]
 
