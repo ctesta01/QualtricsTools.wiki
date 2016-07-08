@@ -1,6 +1,6 @@
 # The Sidebar
 
-[[https://i.imgur.com/mwaXtEA.png|height=400px|alt="sidebar panel"]]
+[[https://i.imgur.com/mwaXtEA.png|height=600px|alt="sidebar panel"]]
 
 Going down the panel, the corresponding parts' purposes are as follows:
 - Uploading the .qsf filetype survey file
