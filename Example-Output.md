@@ -1,6 +1,6 @@
 This page is to show the results of some different features available in the QualtricsTools package. Those results can roughly be categorized into three categories: the output of the Shiny app, the output from reshaping the respondents, and the output from splitting the respondents. 
 
-#### [Shiny App Output](https://github.com/ctesta01/QualtricsTools/wiki/Parts-of-the-Shiny-App)
+#### [Shiny App](https://github.com/ctesta01/QualtricsTools/wiki/Parts-of-the-Shiny-App)
 
 The Shiny app allows a user to download four results documents. 
 
