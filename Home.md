@@ -11,6 +11,10 @@ Before installing, you must install R or Rstudio, devtools, and Pandoc. Follow t
 
 The QualtricsTools Shiny app should now be running! Enjoy!
 
+#### Updating
+
+Just run `devtools::install_github("ctesta01/QualtricsTools")` again!
+
 #### Generating Reports with Shiny
 
 ![better sample survey loaded into shiny](https://i.imgur.com/b4FwHZQ.png)
