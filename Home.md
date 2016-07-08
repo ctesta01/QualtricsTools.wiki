@@ -11,6 +11,14 @@ Before installing, you must install R or Rstudio, devtools, and Pandoc. Follow t
 
 The QualtricsTools Shiny app should now be running! Enjoy!
 
+#### Generating Reports with Shiny
+
+![better sample survey loaded into shiny](http://i.imgur.com/qFyGiaj.png)
+
+From the QualtricsTools Shiny application, a user can upload a Qualtrics Survey File (QSF) and the exported CSV responses from Qualtrics. If the CSV is from Insights, there are 3 header rows before the response data begins. If the response set is "Legacy" response data, the CSV uses 2 header rows. After uploading and setting the number of header rows, the application will automatically process the survey into four resources: results tables, a question dictionary, text appendices, and display logic. The results tables, text appendices, and display logic can be downloaded as a Microsoft Word document, and the question dictionary can be downloaded as a CSV. 
+
+![example results tables](http://i.imgur.com/gNcw3ke.png)
+
 #### Manually Generating a Report
 
     survey <- ask_for_qsf()
