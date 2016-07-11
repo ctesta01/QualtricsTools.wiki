@@ -3,10 +3,12 @@ Depending on why you're here, you might be interested in the **short version** o
 ### Intro
 Well, the shortest way to put this is that after importing a survey in about 3.5 lines of code you can split the respondents into separate reports based on their responses to a single response column.
 
-    split_blocks <- split_respondents("column_name")
-    output_dir <- choose.dir()
-    lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
-        tabelize_blocks(x)), output_dir))
+```R
+split_blocks <- split_respondents("column_name")
+output_dir <- choose.dir()
+lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
+    tabelize_blocks(x)), output_dir))
+```
 
 ![lapply code block](http://i.imgur.com/Ondxcta.png)
 ![docx no 1](http://i.imgur.com/ptk9niy.png)
@@ -15,27 +17,35 @@ Well, the shortest way to put this is that after importing a survey in about 3.5
 ### Use with Multiple Columns
 
 If you want to split based on multiple columns, you should use the `create_merged_response_column()` function. 
-It takes as arguments a list of response column names that you'd like to use for splitting, the name you'd like to assign the column added to the responses, the question blocks, and the survey responses. 
+It takes as arguments a list of response column names that you'd like to use for splitting, the name you'd like to assign the column added to the responses, the question blocks, and the survey responses. If you don't include `question_blocks` or `survey_responses` they'll be automatically grabbed from the global scope. 
+
+These are the parameters to `create_merged_response_column()`:
+1. `response_columns` (character vector) [required]
+2. `col_name` (string) [optional]
+3. `question_blocks` (list) [optional]
+4. `survey_responses` (data frame) [optional]
 
 A workflow could look something like this:
 
-    library(QualtricsTools)
+```R
+library(QualtricsTools)
 
-    # import survey and responses, and process them into blocks and questions
-    get_setup(headerrows=3)
+# import survey and responses, and process them into blocks and questions
+get_setup(headerrows=3)
 
-    # add a "split-by-program-and-gender" column to the responses, 
-    # where the respondents' answers to Q2 and Q5 are used to populate the column with 
-    # values like "Female + Arts and Sciences" if they responded "Female" to Q2 and "Arts and Sciences" to Q5. 
-    responses <- create_merged_response_column(c("Q2", "Q5"), "split-by-program-and-gender", blocks, responses)
+# add a "split-by-program-and-gender" column to the responses, 
+# where the respondents' answers to Q2 and Q5 are used to populate the column with 
+# values like "Female + Arts and Sciences" if they responded "Female" to Q2 and "Arts and Sciences" to Q5. 
+responses <- create_merged_response_column(c("Q2", "Q5"), "split-by-program-and-gender", blocks, responses)
 
-    # split the survey based on the new column
-    split_blocks <- split_respondents("split-by-program-and-gender")
+# split the survey based on the new column
+split_blocks <- split_respondents("split-by-program-and-gender")
     
-    # choose the desired output directory and write the split_blocks to reports
-    output_dir <- choose.dir()
-    lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
-        tabelize_blocks(x)), output_dir))
+# choose the desired output directory and write the split_blocks to reports
+output_dir <- choose.dir()
+lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
+    tabelize_blocks(x)), output_dir))
+```
 
 
 ### A Walkthrough
@@ -44,9 +54,9 @@ There are quite a few functions in the QualtricsTools package that can help you 
 
 The `split_respondents()` function takes three arguments:
 
-1. [required] `response_column` (character)
-2. [optional] `already_loaded` (boolean)
-3. [optional] `headerrows` (integer)
+1. `response_column` (character) [required] 
+2. `already_loaded` (boolean) [optional] 
+3. `headerrows` (integer) [optional] 
 
 The `response_column` is the name of the response column that the respondents will be split based on. In the example below, I used "V9". 
 
@@ -73,9 +83,11 @@ To process these split_blocks into reports we will use `blocks_header_to_html()`
 
 Here is the code I ran below, in a little shorter form:
 
-    dir <- choose.dir()
-    lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x), 
-        tabelize_blocks(x)), output_dir = dir))
+```R
+dir <- choose.dir()
+lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x), 
+    tabelize_blocks(x)), output_dir = dir))
+```
 
 `lapply` applies the function defined as the second parameter to each element of the list given as the first parameter. 
 `html_to_docx` is using pandoc to convert html to a docx file, and placing the output in the `output_dir`, which I've specified to be my desktop in this example.
