@@ -1,7 +1,7 @@
 Depending on why you're here, you might be interested in the **short version** or the **long version**. Enjoy.
 
-### Short Version
-Well, the shortest way to put this is that in about 3.5 lines of code you can split the respondents into separate reports based on their responses to a single response column.
+### Intro
+Well, the shortest way to put this is that after importing a survey in about 3.5 lines of code you can split the respondents into separate reports based on their responses to a single response column.
 
     split_blocks <- split_respondents("column_name")
     output_dir <- choose.dir()
@@ -12,7 +12,33 @@ Well, the shortest way to put this is that in about 3.5 lines of code you can sp
 ![docx no 1](http://i.imgur.com/ptk9niy.png)
 
 
-### Long Version
+### Use with Multiple Columns
+
+If you want to split based on multiple columns, you should use the `create_merged_response_column()` function. 
+It takes as arguments a list of response column names that you'd like to use for splitting, the name you'd like to assign the column added to the responses, the question blocks, and the survey responses. 
+
+A workflow could look something like this:
+
+    library(QualtricsTools)
+
+    # import survey and responses, and process them into blocks and questions
+    get_setup(headerrows=3)
+
+    # add a "split-by-program-and-gender" column to the responses, 
+    # where the respondents' answers to Q2 and Q5 are used to populate the column with 
+    # values like "Female + Arts and Sciences" if they responded "Female" to Q2 and "Arts and Sciences" to Q5. 
+    responses <- create_merged_response_column(c("Q2", "Q5"), "split-by-program-and-gender", blocks, responses)
+
+    # split the survey based on the new column
+    split_blocks <- split_respondents("split-by-program-and-gender")
+    
+    # choose the desired output directory and write the split_blocks to reports
+    output_dir <- choose.dir()
+    lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
+        tabelize_blocks(x)), output_dir))
+
+
+### A Walkthrough
 
 There are quite a few functions in the QualtricsTools package that can help you to split the respondents into different groups. The function most primarily helpful is the `split_respondents()` function.
 
