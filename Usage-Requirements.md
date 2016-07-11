@@ -1,4 +1,4 @@
-If you want this package to work well with your data.
+If you want this package to work well with your data, follow these guidelines:
 
 - Do not remove the header rows from the response CSV
 - Do not repeat question data export tags!
