@@ -1,5 +1,8 @@
-There are different usage guidelines and requirements depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so there is an [appendix](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#appendix) included in this document. 
+There are different usage guidelines and requirements depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so there is an [appendix] included in this document.
 
+- [Guidelines for Insights](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-insights)
+- [Guidelines for Legacy](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-legacy)
+- [Appendix](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#appendix)
 
 # Guidelines for Insights
 When a user uploads Insights format data, the Question IDs (a unique field for each question, different from the user-defined Data Export Tags) and Import IDs are used to link response columns to questions. Many of the guidelines and requirements for Legacy do not apply, because this method is more consistent and accurate in linking responses to questions. 
