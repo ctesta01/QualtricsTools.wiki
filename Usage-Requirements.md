@@ -1,4 +1,4 @@
-There are different usage guidelines and requirements depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so there is an [appendix] included in this document.
+There are different usage guidelines and requirements depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so there is an appendix included in this document.
 
 - [Guidelines for Insights](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-insights)
 - [Guidelines for Legacy](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#guidelines-for-legacy)
