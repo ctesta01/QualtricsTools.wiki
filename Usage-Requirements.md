@@ -11,10 +11,10 @@ When a user uploads Insights format data, the Question IDs (a unique field for e
 - Do not remove the header rows from the response set CSV
 - Do not use the same Recode Values for different question options within the same question
 - Do not use Data Export Tags or Recode Values including the string "TEXT" in them -- those columns will get processed as text appendices
-- Do not use negative Recode Values in matrix questions unless you want those answers to be treated as NA-type answers
 
 #### Small Things to Keep in Mind
 - Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
+- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers
 
 
 # Guidelines for Legacy
@@ -26,11 +26,11 @@ With Legacy data, there are no Import IDs available in the response set, so the 
 - A response column name cannot start with the Data Export Tag or a Recode Value of another question -- it will be picked up by that question
 - Do not use Data Export Tags or Recode Values including the string "TEXT" in them -- those columns will get processed as text appendices
 - Do not use the same string as both a question's export tag and as a choice's Recode Value. 
-- Do not use negative Recode Values in matrix questions unless you want those answers to be treated as NA-type answers
 
 #### Small Things to Keep in Mind
 - Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
 - In Legacy data, for certain question types response columns often only contain Recode Values without any Data Export Tags
+- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers
 
 
 
