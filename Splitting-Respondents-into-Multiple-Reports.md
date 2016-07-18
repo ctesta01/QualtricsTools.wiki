@@ -62,7 +62,7 @@ The `response_column` is the name of the response column that the respondents wi
 
 The `already_loaded` boolean parameter is for telling function whether the `survey` and `responses` are already loaded into R. If `TRUE` is selected, the data is retrieved from the global scope, and if `FALSE` is chosen, `ask_for_qsf()` and `ask_for_csv()` are used to have the user provide the data. 
 
-The `headerrows` integer parameter is for telling the function how many rows in the CSV response set there are before respondents' responses start. Qualtrics has included 2 in the past, and with their current Insights platform, they include 3. This value will default to 2 if it is not provided. The `headerrows` integer parameter is not used (and therefore not needed) if `already_loaded = TRUE`
+The `headerrows` integer parameter is for telling the function how many rows in the CSV response set there are before respondents' responses start. Qualtrics has included 2 in the past, and with their current Insights platform, they include 3. This value will default to 3 if it is not provided. The `headerrows` integer parameter is not used (and therefore not needed) if `already_loaded = TRUE`
 
 Now, to demonstrate the usage. 
 
