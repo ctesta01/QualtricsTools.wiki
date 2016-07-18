@@ -1,7 +1,75 @@
-If you want this package to work well with your data, follow these guidelines:
+There are different usage guidelines depending on whether or not you will be using the Legacy or Insights Qualtrics platform. There are a lot of specific terms in this document, so there is an [appendix](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#appendix) included in this document. 
 
-- Do not remove the header rows from the response CSV
-- Do not repeat question data export tags!
-- Don't put "TEXT" into any of your variables, it will cause my program to consider the corresponding response column as a text entry column of data. 
-- Do not use the same string as both a question's export tag and as a choice's export tag. 
-- Keep in mind that any "-" characters in variable names will be converted to "_" in the response column names.
+
+# Guidelines for Insights
+When a user uploads Insights format data, the Question IDs (a unique field for each question, different from the user-defined Data Export Tags) and Import IDs are used to link response columns to questions. Many of the guidelines and requirements for Legacy do not apply, because this method is more consistent and accurate in linking responses to questions. 
+
+#### Guidelines:
+- Do not remove the header rows from the response set CSV
+- Do not use the same Recode Values for different question options within the same question
+- Do not use Data Export Tags or Recode Values including the string "TEXT" in them -- those columns will get processed as text appendices
+- Do not use negative Recode Values in matrix questions unless you want those answers to be treated as NA-type answers
+
+#### Small Things to Keep in Mind
+- Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
+
+
+# Guidelines for Legacy
+With Legacy data, there are no Import IDs available in the response set, so the method of linking responses to questions is more variable. The response column headers are constructed based on the Data Export Tag and Recode Values of a given question, and the formatting is dependent on the question type. As a result, response columns are linked to based on their Data Export Tags and Recode Values -- so there are more particular rules one must follow in order to avoid causing problems in the process of linking response columns to questions.
+
+#### Guidelines:
+- Do not remove the header rows from the response set CSV
+- Do not repeat question Data Export Tags
+- A response column name cannot start with the Data Export Tag of another question -- it will be picked up by that question
+- Do not use Data Export Tags or Recode Values including the string "TEXT" in them -- those columns will get processed as text appendices
+- Do not use the same string as both a question's export tag and as a choice's Recode Value. 
+- Do not use negative Recode Values in matrix questions unless you want those answers to be treated as NA-type answers
+
+#### Small Things to Keep in Mind
+- Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
+- In Legacy data, for certain question types response columns often only contain Recode Values without any Data Export Tags
+
+
+
+# Appendix
+#### Legacy and Insights Data
+
+Below, I am showing the process for exporting data in the Insights platform for use with the QualtricsTools package. In Insights, you should export a CSV complete data set with the "use legacy View Results format" box unchecked to get Insights-formatted data. If the box is checked, or you are using the legacy platform, you will get legacy formatted data. 
+
+[[http://i.imgur.com/Csydpki.png | width=200px]]
+
+[[http://i.imgur.com/DLSC2wc.png | width=400px]]
+
+[[http://i.imgur.com/cXktGAb.png | width=400px]]
+
+---
+#### Data Export Tags
+Data Export Tags are the user defined names for each question. You can edit them in Qualtrics.
+
+![editing a data export tag](http://i.imgur.com/3X9SJu6.png)
+
+---
+#### Recode Values
+Recode Values are the naming that a user can assign to part of a question. In most cases, Recode Values are numerical, and are used both as a question part's representative in response column headers and in the response data entries. 
+
+[[http://i.imgur.com/80iKEqS.png | width=400px]]
+
+[[http://i.imgur.com/2uczrrW.png | width=400px]]
+
+---
+#### Question Export Tags
+Question Export Tags are a specific kind of Recode Value, available only on some question types through the Recode Values menu option. Question Export Tags can be set as strings, and most of the time correspond to the horizontal question components in more complex question types, like Likert Matrix questions and Side-by-Side questions. 
+
+[[http://i.imgur.com/XxYDWFn.png | width=400px]]
+
+---
+#### Response Set Header Rows
+The header rows are very necessary for many different parts of the program. Generally, they must be present and accurate for the program to work correctly. "Accurate" meaning that they accurately reflect the part of the Qualtrics survey they correspond to, and that they contain the correct information in the question preview row (2nd row) and the import IDs (3rd row, if present). 
+
+[[http://i.imgur.com/EyquDP3.png | width=600px]]
+
+---
+#### Question IDs and Import IDs
+The Question IDs and Import IDs are Qualtrics' internal naming for questions and question parts. The Import IDs are visible in the third row of in the header rows (see above), and optionally you can set the Data Export Tags to reflect the Question IDs in the "tools" menu. 
+
+[[http://i.imgur.com/QHg9ayl.png | width=300px]]
