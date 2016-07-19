@@ -5,7 +5,7 @@ There are different usage guidelines and requirements depending on whether or no
 - [Appendix](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Requirements/#appendix)
 
 # Guidelines for Insights
-When a user uploads Insights format data, the Question IDs (a unique field for each question, different from the user-defined Data Export Tags) and Import IDs are used to link response columns to questions. Many of the guidelines and requirements for Legacy do not apply, because this method is more consistent and accurate in linking responses to questions. 
+When a user uploads Insights format data, the Question IDs and Import IDs are used to link the response columns to questions. Many of the guidelines and requirements for Legacy data do not apply to Insights generated data because this method is more consistent and accurate in linking responses to questions. 
 
 #### Guidelines:
 - Do not remove the header rows from the response set CSV
@@ -14,7 +14,7 @@ When a user uploads Insights format data, the Question IDs (a unique field for e
 
 #### Small Things to Keep in Mind
 - Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
-- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers
+- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers and will be tabled separately
 
 
 # Guidelines for Legacy
@@ -29,8 +29,8 @@ With Legacy data, there are no Import IDs available in the response set, so the 
 
 #### Small Things to Keep in Mind
 - Some characters, such as "-" and "#", will get converted to "_" characters in the CSV response set
-- In Legacy data, for certain question types response columns often only contain Recode Values without any Data Export Tags
-- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers
+- For certain question types, Legacy generated response columns' names only contain Recode Values without Data Export Tags
+- If you use negative Recode Values in matrix questions, those answers will be treated as NA-type answers and will be tabled separately
 
 
 
