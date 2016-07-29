@@ -8,7 +8,7 @@ Here, we're going to write the output to an XLS workbook. If you don't have Writ
 
     get_setup(headerrows=3)
     lean_dict <- lean_responses(blocks, responses)
-    qdict <- create_response_column_dictionary(blocks, original_first_row)
+    qdict <- create_response_column_dictionary(blocks, original_first_rows[1,])
     panel_df <- create_panel_data(c("V10", "q1_favorite"), responses, lean_dict, qdict)
     WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/oirera01/Documents/example_long_and_lean.xls")
 
