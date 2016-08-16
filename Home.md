@@ -3,7 +3,7 @@ Welcome to the QualtricsTools wiki!
 Please refer to some of the other guides in this wiki for purpose-specific instructions. Here, I'll give some example code and functions that one might find helpful. 
 
 #### Installing and Running the Shiny App
-Before installing, you must install R or Rstudio, devtools, and Pandoc. Follow the previous links, and there are directions on each page on how to install them. After installing each of these, run the following commands in R:
+Before installing, you must install [R or Rstudio](https://www.rstudio.com/), [devtools](https://github.com/hadley/devtools), [Rtools](https://cran.r-project.org/bin/windows/Rtools/) (if you're on Windows), and [Pandoc](http://pandoc.org/). Follow the previous links, and there are directions on each page on how to install them. After installing each of these, run the following commands in R:
 
     devtools::install_github("ctesta01/QualtricsTools")
     library(QualtricsTools)
