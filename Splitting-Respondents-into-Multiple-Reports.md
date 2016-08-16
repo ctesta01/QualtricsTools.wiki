@@ -6,8 +6,8 @@ Well, the shortest way to put this is that after importing a survey in about 3.5
 ```R
 split_blocks <- split_respondents("column_name")
 output_dir <- choose.dir()
-lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
-    tabelize_blocks(x)), output_dir))
+lapply(split_blocks, function(x) html_2_pandoc(html=c(blocks_header_to_html(x),
+    tabelize_blocks(x)), output_dir=output_dir))
 ```
 
 ![lapply code block](http://i.imgur.com/Ondxcta.png)
@@ -43,8 +43,8 @@ split_blocks <- split_respondents("split-by-program-and-gender")
     
 # choose the desired output directory and write the split_blocks to reports
 output_dir <- choose.dir()
-lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x),
-    tabelize_blocks(x)), output_dir))
+lapply(split_blocks, function(x) html_2_pandoc(c(blocks_header_to_html(x),
+    tabelize_blocks(x)), output_dir=output_dir))
 ```
 
 
@@ -85,7 +85,7 @@ Here is the code I ran below, in a little shorter form:
 
 ```R
 dir <- choose.dir()
-lapply(split_blocks, function(x) html_to_docx(c(blocks_header_to_html(x), 
+lapply(split_blocks, function(x) html_2_pandoc(c(blocks_header_to_html(x), 
     tabelize_blocks(x)), output_dir = dir))
 ```
 
