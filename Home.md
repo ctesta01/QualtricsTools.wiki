@@ -13,7 +13,7 @@ The QualtricsTools Shiny app should now be running! Enjoy!
 
 #### Updating
 
-Just run `devtools::install_github("ctesta01/QualtricsTools")` again!
+Just run `devtools::install_github("ctesta01/QualtricsTools")` again.
 
 #### Generating Reports with Shiny
 
