@@ -4,7 +4,7 @@
 
 [[Installing and Running the Shiny App]]
 
-[[Usage Requirements]]
+[[Usage Guidelines]]
 
 [[Parts of the Shiny App]]
 
