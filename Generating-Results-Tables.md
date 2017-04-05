@@ -17,11 +17,12 @@ get_setup(
   csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
   headerrows=3
 )
+flow <- flow_from_survey(survey)
 
 # Output Formatted Report
 output_dir = 'C:/Users/oirera01/Desktop/'
 html_2_pandoc(
-  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks)), 
+  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks, flow)), 
   file_name='sample survey results tables.docx',
   output_dir=output_dir
 )
