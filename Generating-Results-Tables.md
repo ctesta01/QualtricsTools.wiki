@@ -6,7 +6,9 @@ a Qualtrics Survey File and its response data automatically. The following show 
 different ways to process results tables, where the first uses the `get_setup` function
 which automatically sets up the survey data and response data for processing. The second
 example uses exactly a subsequence of events performed by `get_setup`, but could be 
-modified to handle the importing of survey data in a different way.
+modified to handle the importing of survey data in a different way. Additionally,
+the following examples makes use of the Survey Flow. If you would like to avoid using it, simply 
+do not define `flow`, and do not pass it as an argument to `text_appendices_table`. 
 
 
 ## Generating Results Tables with `get_setup`
