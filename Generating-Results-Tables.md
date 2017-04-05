@@ -50,10 +50,11 @@ blocks[['header']] <- c(paste0("Survey Name: ",
                                survey[['SurveyEntry']][['SurveyName']]),
                         paste0("Number of Respondents: ",
                                nrow(responses)))
+flow <- flow_from_survey(survey)
 
 output_dir = 'C:/Users/oirera01/Desktop/'
 html_2_pandoc(
-  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks)), 
+  html=c(blocks_header_to_html(blocks), tabelize_blocks(blocks, flow)), 
   file_name='sample survey results tables.docx',
   output_dir=output_dir
 )
