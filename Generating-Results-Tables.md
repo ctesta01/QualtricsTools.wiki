@@ -30,8 +30,8 @@ html_2_pandoc(
 
 ## Generating Results Tables without `get_setup`
 ```R
-qsf_path = 'C:/Users/oirera01/Desktop/Sample_Survey.qsf',
-csv_path = 'C:/Users/oirera01/Desktop/Sample_Survey.csv',
+qsf_path = 'C:/Users/oirera01/Desktop/Sample_Survey.qsf'
+csv_path = 'C:/Users/oirera01/Desktop/Sample_Survey.csv'
 headerrows = 3 
 
 blocks <- blocks_from_survey(survey)
