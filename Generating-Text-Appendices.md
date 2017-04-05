@@ -15,7 +15,7 @@ flow <- flow_from_survey(survey)
 output_dir = 'C:/Users/oirera01/Desktop/'
 html_2_pandoc(
   html=c(blocks_header_to_html(blocks),
-          text_appendices_table(blocks, original_first_row, flow))), 
+          text_appendices_table(blocks, original_first_rows, flow)), 
   file_name='sample survey text appendices.docx',
   output_dir=output_dir
 )
