@@ -45,11 +45,13 @@ for (i in 1:length(split_blocks)) {
   # generating split results tables
   html_2_pandoc(html=c(blocks_header_to_html(split_block), 
                        tabelize_blocks(split_block)), 
+                file_name=paste0('results tables ', i, '.docx'),
                 output_dir=output_dir)
   
   # generating split text appendices
   html_2_pandoc(html=c(blocks_header_to_html(split_block),
                        text_appendices_table(blocks, original_first_rows, flow)),
+                file_name=paste0('text appendices ', i, '.docx'),
                 output_dir=output_dir)
 }
 ```
