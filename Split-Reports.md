@@ -1,5 +1,3 @@
-# Split Reports
-
 Splitting reports allows users to create reports specific to 
 particular subsets of respondents, namely those with matching
 responses in a particular column of response data. This can be used
