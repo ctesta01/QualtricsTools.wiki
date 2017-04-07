@@ -1,13 +1,41 @@
-Depending on why you're here, you might be interested in the **short version** or the **long version**. Enjoy.
 
-### Intro
-Well, the shortest way to put this is that after importing a survey in about 3.5 lines of code you can split the respondents into separate reports based on their responses to a single response column.
+### Basic Example
 
 ```R
-split_blocks <- split_respondents("column_name")
+# After importing survey data, use split_respondents to split 
+# the blocks containing the survey's questions and responses into
+# a list of split_blocks where each block contains respondents
+# which all agree in their response in the "column_name" response
+# column in the responses data. If 'already_loaded=TRUE' is 
+# passed as a parameter, the split_respondents function 
+# automatically pulls in data from the global environment such as
+# survey, blocks, respondenses, questions, and more. Otherwise,
+# those arguments can also be passed directly. Replace "column_name" 
+# with the name of the column you would like to split the respondents across. 
+split_blocks <- split_respondents(response_column = "column_name", already_loaded = TRUE)
+
+# The output_dir can be passed directly as a string representative
+# of the path, or the choose.dir() method works on Windows to 
+# use an interactive dialog box to choose a directory.
 output_dir <- choose.dir()
-lapply(split_blocks, function(x) html_2_pandoc(html=c(blocks_header_to_html(x),
-    tabelize_blocks(x)), output_dir=output_dir))
+
+# Since there are multiple survey structures in the list of 
+# split_blocks, each containing a list of blocks with questions 
+# and split responses inserted into them, to generate reports 
+# we want to reports for each split_block within the split_blocks.
+for (i in 1:length(split_blocks)) {
+  split_block <- split_blocks[[i]]
+  
+  # generating split results tables
+  html_2_pandoc(html=c(blocks_header_to_html(split_block), 
+                       tabelize_blocks(split_block)), 
+                output_dir=output_dir)
+  
+  # generating split text appendices
+  html_2_pandoc(html=c(blocks_header_to_html(split_block),
+                       text_appendices_table(blocks, original_first_rows, flow)),
+                output_dir=output_dir)
+}
 ```
 
 ![lapply code block](http://i.imgur.com/Ondxcta.png)
