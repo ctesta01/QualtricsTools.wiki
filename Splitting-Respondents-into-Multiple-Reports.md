@@ -12,7 +12,8 @@
 # survey, blocks, respondenses, questions, and more. Otherwise,
 # those arguments can also be passed directly. Replace "column_name" 
 # with the name of the column you would like to split the respondents across. 
-split_blocks <- split_respondents(response_column = "column_name", already_loaded = TRUE)
+split_blocks <- split_respondents(response_column = "column_name", 
+                                  already_loaded = TRUE)
 
 # The output_dir can be passed directly as a string representative
 # of the path, or the choose.dir() method works on Windows to 
