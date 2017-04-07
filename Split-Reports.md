@@ -1,3 +1,18 @@
+# Split Reports
+
+Splitting reports allows users to create reports specific to 
+particular subsets of respondents, namely those with matching
+responses in a particular column of response data. This can be used
+for studying the breakdown of responses across particular questions,
+surveyed demographics information, or other meta-data included
+in the Qualtrics response data. The `split_respondents` function 
+allows users to create a list of `split_blocks` which contain
+lists of blocks including questions and responses, where the 
+responses have been filtered and subset into distinct 
+respondent groups. `create_merged_response_column` allows users
+to create a response column containing the information of 
+multiple other columns which can be used to split the respondents
+when more than one splitting criterion is necessary.
 
 ### Basic Example
 
@@ -40,6 +55,7 @@ for (i in 1:length(split_blocks)) {
                 output_dir=output_dir)
 }
 ```
+
 
 ![lapply code block](http://i.imgur.com/Ondxcta.png)
 ![docx no 1](http://i.imgur.com/ptk9niy.png)
