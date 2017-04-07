@@ -2,6 +2,8 @@
 ### Basic Example
 
 ```R
+# Use get_setup or another method to import survey data into R.
+
 # After importing survey data, use split_respondents to split 
 # the blocks containing the survey's questions and responses into
 # a list of split_blocks where each block contains respondents
