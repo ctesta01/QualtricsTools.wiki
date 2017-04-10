@@ -12,4 +12,4 @@
 
 [[Reshaping Responses for Tableau]]
 
-[[Splitting Respondents into Multiple Reports]]
+[[Split Reports]]
