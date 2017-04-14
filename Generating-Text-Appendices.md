@@ -11,7 +11,6 @@ get_setup(
   headerrows=3
 )
 
-flow <- flow_from_survey(survey)
 output_dir <- 'C:/Users/oirera01/Desktop/'
 
 html_2_pandoc(
