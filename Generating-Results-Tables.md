@@ -19,7 +19,6 @@ get_setup(
   csv_path='C:/Users/oirera01/Desktop/Sample_Survey.csv',
   headerrows=3
 )
-flow <- flow_from_survey(survey)
 
 # Output Formatted Report
 output_dir = 'C:/Users/oirera01/Desktop/'
