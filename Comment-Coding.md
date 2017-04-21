@@ -2,7 +2,7 @@ By breaking down the Qualtrics survey responses and survey file and reintegratin
 
 ![Coded Comments Example](http://i.imgur.com/Oahr8tk.png)
 
-Extra columns can come to the left of "varname", but the boolean categorization information must start in the columns 2 to the right of the "varname" column. Further, the "varname" must remain constant for each file. The tab in which the comments are coded must be named (capitalization arbitrary) "Coded". Given a directory full of such comment coding files, we can automatically process a survey which includes them as follows. 
+Extra columns can come to the left of the "varname" column, but the Boolean categorization information (the 1s columns) must start in the columns 2 to the right of the "varname" column. Further, the "varname" must remain constant for each file. The tab in which the comments are coded must be named (capitalization arbitrary) "Coded". The response IDs must be in the first column of the coded comments files. Given a directory full of such comment coding files (csv, xls, or xlsx), we can automatically process a survey which includes them as follows. 
 
 ```R
 library(QualtricsTools)
@@ -13,4 +13,22 @@ generate_coded_comments(qsf_file = "C:/Example/Path/to/SurveyFile.qsf",
                         output_dir = "C:/Example/Path/Output Testing/",
                         filename = "Testing Comment Coding.docx",
                         n_threshold = 5)
+```
+
+If adjustments to the survey are necessary before exporting the coded comments, 
+the survey data can be loaded through `get_setup`, edited and adjusted, 
+and then processed with coded comments through `generate_coded_comments`. 
+
+```R
+library(QualtricsTools)
+get_setup(qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
+          csv_path = "C:/Example/Path/to/ResponseFile.csv",
+          headerrows = 3)
+# Exclude a particular question
+questions[[1]][['qtSkip']] = TRUE
+generate_coded_comments(sheets_dir = "Q:\\Example\\Directory\\For\\Coded\\Comments",
+                        output_dir = "C:/Example/Path/Output Testing/",
+                        filename = "Testing Comment Coding.docx",
+                        n_threshold = 5)
+
 ```
