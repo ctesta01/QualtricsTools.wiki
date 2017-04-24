@@ -6,4 +6,5 @@ get_setup(
 )
 
 question_dictionary <- create_response_column_dictionary(blocks, original_first_rows)
+View(question_dictionary)
 ```
