@@ -6,8 +6,8 @@ Extra columns can come to the left of the "varname" column, but the Boolean cate
 
 ```R
 library(QualtricsTools)
-generate_coded_comments(qsf_file = "C:/Example/Path/to/SurveyFile.qsf",
-                        csv_file = "C:/Example/Path/to/ResponseFile.csv",
+generate_coded_comments(qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
+                        csv_path = "C:/Example/Path/to/ResponseFile.csv",
                         headerrows = 3,
                         sheets_dir = "Q:\\Example\\Directory\\For\\Coded\\Comments",
                         output_dir = "C:/Example/Path/Output Testing/",
