@@ -25,7 +25,8 @@ make_results_tables(qsf_path = 'C:/Example/Path/to/QSF_file.qsf',
                     filename = 'Surveyname Results Tables.docx')
 ```
 
-If `make_results_tables` is not passed a qsf_path, csv_path, and headerrows, it automatically pulls them 
+If `make_results_tables` is not passed a qsf_path, csv_path, and headerrows, it automatically pulls them from the global scope. This means that you may use `get_setup()` to import a survey, edit its questions and other details, and then use 
+`make_results_tables` after editing to render edited results tables. 
 
 ## Generating Results Tables with `get_setup`
 ```R
