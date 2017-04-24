@@ -15,7 +15,8 @@ do not define `flow`, and do not pass it as an argument to `text_appendices_tabl
 # and make_results will automatically pull them from the global scope.
 get_setup()
 make_results_tables(output_dir='C:/Example/Path/Here/')
-
+```
+```R
 # Alternatively every argument can be made explicit.
 make_results_tables(qsf_path = 'C:/Example/Path/to/QSF_file.qsf',
                     csv_path = 'C:/Example/path/to/CSV_file.csv',
