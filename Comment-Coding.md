@@ -21,11 +21,16 @@ and then processed with coded comments through `generate_coded_comments`.
 
 ```R
 library(QualtricsTools)
+# Load and process the survey
 get_setup(qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
           csv_path = "C:/Example/Path/to/ResponseFile.csv",
           headerrows = 3)
-# Exclude a particular question
+
+# Exclude a particular question and reinsert it into the blocks
 questions[[1]][['qtSkip']] = TRUE
+blocks <- questions_into_blocks(questions, blocks)
+
+# Insert coded comments and render text appendices
 generate_coded_comments(sheets_dir = "Q:\\Example\\Directory\\For\\Coded\\Comments",
                         output_dir = "C:/Example/Path/Output Testing/",
                         filename = "Testing Comment Coding.docx",
