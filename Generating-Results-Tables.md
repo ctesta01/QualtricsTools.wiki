@@ -2,14 +2,29 @@
 
 If you would like to write a script, or simply use R rather than the QualtricsTools app, 
 then you can use the functions which are built into the QualtricsTools package to process
-a Qualtrics Survey File and its response data automatically. The following show two 
-different ways to process results tables, where the first uses the `get_setup` function
-which automatically sets up the survey data and response data for processing. The second
-example uses exactly a subsequence of events performed by `get_setup`, but could be 
-modified to handle the importing of survey data in a different way. Additionally,
-the following examples makes use of the Survey Flow. If you would like to avoid using it, simply 
+a Qualtrics Survey File and its response data automatically. The following code snippets show 
+different ways to process results tables. Depending on the level of interactivity necessary, 
+different methods will be better for each individual's needs. 
+
+The last example makes use of the Survey Flow. If you would like to avoid using it, simply 
 do not define `flow`, and do not pass it as an argument to `text_appendices_table`. 
 
+## Generating with `make_results_tables`
+```R
+# If not passed arguments, get_setup prompts the user for them, 
+# and make_results will automatically pull them from the global scope.
+get_setup()
+make_results_tables(output_dir='C:/Example/Path/Here/')
+
+# Alternatively every argument can be made explicit.
+make_results_tables(qsf_path = 'C:/Example/Path/to/QSF_file.qsf',
+                    csv_path = 'C:/Example/path/to/CSV_file.csv',
+                    headerrows = 3, 
+                    output_dir = 'C:/Users/me/Desktop/',
+                    filename = 'Surveyname Results Tables.docx')
+```
+
+If `make_results_tables` is not passed a qsf_path, csv_path, and headerrows, it automatically pulls them 
 
 ## Generating Results Tables with `get_setup`
 ```R
