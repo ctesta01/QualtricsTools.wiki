@@ -20,7 +20,7 @@ get_setup()
 make_text_appendices(output_dir='C:/Users/oirera01/Desktop/Testing/')
 ```
 
-To generate text appendices in a more hands on way, one first creates the text appendices as HTML with 
+To generate text appendices in a more hands-on way, one first creates the text appendices as HTML with 
 the `text_appendices_table` function. Then, the HTML contents is converted using 
 `html_2_pandoc`. The following example makes use of the Survey Flow. 
 If you would like to avoid using it, simply 
