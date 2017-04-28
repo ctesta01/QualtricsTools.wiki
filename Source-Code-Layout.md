@@ -51,7 +51,7 @@ upon in the application to find where data should be sourced from or inserted in
   - `choice_text_from_question`
   - `app`
   - `get_setup`
-  - `find_quesiton`
+  - `find_question`
   - `find_question_index`
   - `find_question_index_by_qid`
   - `choice_text_from_response_column`
