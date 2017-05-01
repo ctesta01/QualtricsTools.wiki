@@ -26,8 +26,8 @@ Or, for example, if you want to only exclude the text entry component
 of a question, the following code sample shows how to use the 
 `verbatimSkip` tag. 
 ```R
-# load a sample survey 
-get_setup(already_loaded=TRUE)
+# load a survey 
+get_setup()
 
 # the questions with text entry components can be determined using this command:
 sapply(questions, is_text_entry)
