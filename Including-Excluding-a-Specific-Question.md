@@ -33,7 +33,7 @@ get_setup()
 sapply(questions, is_text_entry)
 # [1]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
 
-# update the questions in the blocks 
+# update the questions in the blocks to be skipped
 questions[[1]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
