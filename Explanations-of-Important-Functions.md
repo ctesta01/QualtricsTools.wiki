@@ -10,10 +10,16 @@ In this page there are several functions which are described and walked-through 
 
 `get_setup` serves multiple purposes: to interactively load Qualtrics survey data, to load survey data from specified paths, or to process survey data already loaded into the R environment. If qsf_path, csv_path, and headerrows are all passed directly as arguments, the files will be read in from those paths. If none of those are passed directly, the function will prompt the user to enter the number of headerrows and provide dialogue boxes for selecting the QSF and CSV files. If `already_loaded=TRUE` is passed to `get_setup`, then the `survey,` `responses,` and `original_first_rows` will be read from the global scope. If they do not exist in the global scope, but `already_loaded=TRUE` was passed to `get_setup`, then sample survey data will be loaded. 
 
-The `get_setup` function then processes the survey and responses by running `questions_and_blocks <- get_coded_questions_and_blocks(survey, responses, original_first_rows).` This call to `get_coded_questions_and_blocks` does all the heavy lifting with respect to organizing the Qualtrics survey data into a format that can be processed by QualtricsTools. 
+The `get_setup` function then processes the survey and responses by running the following.
+
+```R 
+questions_and_blocks <- get_coded_questions_and_blocks(survey, responses, original_first_rows).
+```
+This call to `get_coded_questions_and_blocks` does all the heavy lifting with respect to organizing the Qualtrics survey data into a format that can be processed by QualtricsTools. 
 
 If `return_data=FALSE` is passed to `get_setup`, or `return_data` is simply not specified, then the survey, questions, blocks, responses, original_first_rows, and flow will all be added to the global scope rather than returned directly. Conversely, if `return_data=TRUE` is passed to `get_setup` then the function will return a list constructed as follows. 
 
+```R
     return_vals = list(
       "survey" = survey,
       "responses" = responses,
@@ -22,5 +28,5 @@ If `return_data=FALSE` is passed to `get_setup`, or `return_data` is simply not 
       "original_first_rows" = original_first_rows,
       "flow" = flow
     )
-
+```
 ## `link_responses_to_questions`
