@@ -26,7 +26,8 @@ questions_and_blocks <- get_coded_questions_and_blocks(survey, responses, origin
 This call to `get_coded_questions_and_blocks` does all the heavy lifting with respect to organizing the Qualtrics survey data into a format that can be processed by QualtricsTools. 
 
 If `return_data=FALSE` is passed to `get_setup`, or `return_data` is simply not specified, then the survey, questions, blocks, responses, original_first_rows, and flow will all be added to the global scope rather than returned directly. Conversely, if `return_data=TRUE` is passed to `get_setup` then the function will return a list constructed as follows. 
-For more information on scopes, check out either [this intro to R Environment and Scope](https://www.programiz.com/r-programming/environment-scope) or for the more technical and advanced usage, check out the [section on Environments in Hadley Wickham's Advanced R](http://adv-r.had.co.nz/Environments.html).
+
+To learn more about global variables, scopes, and environments, check out either [this intro to R Environment and Scope](https://www.programiz.com/r-programming/environment-scope) or for the more technical and advanced usage, check out the [section on Environments in Hadley Wickham's Advanced R](http://adv-r.had.co.nz/Environments.html).
 
 ```R
     return_vals = list(
