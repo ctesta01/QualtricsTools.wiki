@@ -38,5 +38,5 @@ questions[[1]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # this output won't have any text entry questions
-make_text_appendices(output_dir = 'C:/Users/oirera01/Desktop/Testing/')
+make_text_appendices(output_dir='C:/Example/Path/Here/Desktop/')
 ```
