@@ -40,3 +40,16 @@ To learn more about global variables, scopes, and environments, check out either
     )
 ```
 ## `link_responses_to_questions`
+
+Arguments:
+
+- `questions,`
+- `responses,`
+- `original_first_rows`
+
+The `link_responses_to_questions` function is one which is called before nearly all others both in the web-app and in the `get_setup` or `get_coded_questions_and_blocks` functions. This function takes as arguments two data frames (`responses` and `original_first_rows`) and a list of questions. The questions are pulled out from the original QSF survey data using `questions_from_survey`, and trash questions are excluded, but they are not originally paired with the response data when the QSF data is imported as JSON into R. This function goes through the questions and pairs the relevant response columns to each question. 
+
+Depending on whether or not the original_first_rows indicate Legacy or Insights Qualtrics response data, either the 
+original first rows' contents is used (in the Insights case) or the response column names are used directly. 
+The `original_first_rows` are a data frame which contains the rows which are not response data included in Qualtrics CSVs. If there are three rows of them, and the data is from an Insights survey, then the `original_first_rows` contains QIDs which are used to match questions exactly. Otherwise, for a given question, if a column name starts with the question's Data Export Tag (`question[['Payload']][['DataExportTag']]`) (potentially followed by an underscore, dash, or hashtag) or with one of the question's ChoiceDataExportTags, then the response column corresponding to the column name is matched to that question and inserted into `question[['Responses']]`. 
+
