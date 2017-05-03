@@ -10,5 +10,7 @@ make_results_tables(output_dir='C:/Example/Path/Here', filename='Results Tables.
 ```
 
 ![TXT](http://i.imgur.com/WwYISE9.png)
+
 ![XLS](http://i.imgur.com/bjFd7wI.png)
-![HTML](http://i.imgur.com/jcIFirR.png
+
+![HTML](http://i.imgur.com/jcIFirR.png)
