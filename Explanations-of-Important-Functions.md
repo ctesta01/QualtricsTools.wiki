@@ -1,8 +1,8 @@
 In this page there are several functions which are described and walked-through here. The functions chosen are those that are the most critical, for reasons varying from their frequency of use to their subtlety and detail. 
 
 - `get_setup`
-- `get_coded_questions_and_blocks`
 - `link_responses_to_questions`
+- `get_coded_questions_and_blocks`
 - `tabelize_blocks`
 - `text_appendices_table`
 
@@ -53,3 +53,14 @@ Depending on whether or not the original_first_rows indicate Legacy or Insights 
 original first rows' contents is used (in the Insights case) or the response column names are used directly. 
 The `original_first_rows` are a data frame which contains the rows which are not response data included in Qualtrics CSVs. If there are three rows of them, and the data is from an Insights survey, then the `original_first_rows` contains QIDs which are used to match questions exactly. Otherwise, for a given question, if a column name starts with the question's Data Export Tag (`question[['Payload']][['DataExportTag']]`) (potentially followed by an underscore, dash, or hashtag) or with one of the question's ChoiceDataExportTags, then the response column corresponding to the column name is matched to that question and inserted into `question[['Responses']]`. 
 
+## `get_coded_questions_and_blocks`
+
+Arguments:
+
+- `survey`
+- `responses`
+- `original_first_rows`
+
+`get_coded_questions_and_blocks` is one of the first functions called by `get_setup()` because it combines the information that is contained separately in the csv data and the qsf data into questions and blocks which contain 
+the relevant information from each. The blocks start out in the qsf as lists of BlockElements, which reference QuestionIDs in the question BlockElements. This function inserts the actual questions from elsewhere in the QSF into this organized list of the blocks. Further, it takes the response data and through `link_responses_to_questions` it 
+inserts the relevant csv response columns into the correct questions. Throughout this process it is cleaning out trash questions and removing unsafe strings from the question text (like HTML), removing trash questions/blocks, and generally tidying up the data. Finally, it returns this list of blocks with questions and responses included in them, and it returns a list of questions including responses without any block structure. 
