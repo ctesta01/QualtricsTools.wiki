@@ -52,6 +52,10 @@ qsf_path = 'C:/Users/oirera01/Desktop/Sample_Survey.qsf'
 csv_path = 'C:/Users/oirera01/Desktop/Sample_Survey.csv'
 headerrows = 3 
 
+survey <- load_qsf_data(qsf_path)
+responses <- ask_for_csv(csv_path, headerrows=headerrows)
+original_first_rows <- as.data.frame(responses[[2]])
+responses <- as.data.frame(responses[[1]])
 blocks <- blocks_from_survey(survey)
 questions <- questions_from_survey(survey)
 questions <- remove_trash_questions(questions, blocks)
