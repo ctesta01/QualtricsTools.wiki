@@ -30,8 +30,8 @@ of a question, the following code sample shows how to use the
 get_setup()
 
 # the questions with text entry components can be determined using this command:
-sapply(questions, is_text_entry)
-# [1]  TRUE FALSE FALSE FALSE FALSE FALSE FALSE
+which(sapply(questions, is_text_entry))
+[1] 1
 
 # update the questions in the blocks to be skipped
 questions[[1]][['verbatimSkip']] = TRUE
