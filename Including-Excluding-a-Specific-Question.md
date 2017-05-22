@@ -17,8 +17,8 @@ questions[[find_question_index(questions, "Q1")]][['qtSkip']] <- TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # Output without QID1
-make_results_tables(output_dir='C:/Example/Path/Here/Desktop/')
-make_text_appendices(output_dir='C:/Example/Path/Here/Desktop/')
+make_results_tables(output_dir='C:/Example/Path/Here/')
+make_text_appendices(output_dir='C:/Example/Path/Here/')
 ```
 
 
@@ -38,5 +38,5 @@ questions[[1]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # this output won't have any text entry questions
-make_text_appendices(output_dir='C:/Example/Path/Here/Desktop/')
+make_text_appendices(output_dir='C:/Example/Path/Here/')
 ```
