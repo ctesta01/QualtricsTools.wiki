@@ -1,10 +1,12 @@
 In this page there are several functions which are described and walked-through here. The functions chosen are those that are the most critical, for reasons varying from their frequency of use to their subtlety and detail. 
 
-- `get_setup`
-- `link_responses_to_questions`
-- `get_coded_questions_and_blocks`
-- `tabelize_blocks`
-- `text_appendices_table`
+Short summaries: 
+
+- `get_setup` loads survey and response data into R.
+- `link_responses_to_questions` inserts response data into questions. 
+- `get_coded_questions_and_blocks` inserts questions into blocks. 
+- `tabelize_blocks` creates the html results tables of the questions.
+- `text_appendices_table` creates the html text appendices. 
 
 ## `get_setup`
 
@@ -75,3 +77,20 @@ Arguments:
 - `include_block_headers`
 
 This function creates the results tables as a body of HTML text from the contents of the blocks. Most fundamentally, it is looping through the questions and calling the `question_description` function on each and concatenating all the question's HTML descriptions and results tables. The HTML is first stored in a list called `tables`, to which the descriptions and results tables for each question are appended. The survey's `flow` (an ordered list of block IDs), extracted from the survey using `flow_from_survey`, is optionally used to ensure that the questions are presented in the HTML in the same ordering as in the survey. If the flow is not passed to this question, the questions are presented in the HTML in the order they are in the blocks inside the QSF. In `tabelize_blocks` there are two nested loops: one looping over the blocks, and within each, one looping over the BlockElements. If `include_block_headers` is TRUE (by default or explicitly), then for each block a block header including the block's description is printed before that block's questions. Within these loops, questions [marked for skipping](https://github.com/ctesta01/QualtricsTools/wiki/Including-Excluding-a-Specific-Question) and Descriptive Box questions are skipped. For those questions not skipped, the results of `question_description(blocks[[i]][['BlockElements']][[j]])` are appended to the list of HTML. After both loops finish, the HTML is unlisted and returned as a single HTML body of text. 
+
+## `text_appendices_table` 
+
+Arguments: 
+
+- `blocks`
+- `original_first_row`
+- `flow`
+- `n_threshold` 
+
+This function creates HTML text appendices, tabling each text entry component of free response questions as individual text appendices. This function relies heavily on the following functions:
+- `appendix_lettering` which turns a positive integer into the corresponding alphabetic numbering (i.e. 1 -> A, 26 -> Z, 27 -> AA). 
+- `table_text_entry` creates text appendices for text entry type questions. 
+- `table_no_respondents` creates the text appendix for a text entry question to which there were no responses. 
+- `table_non_text_entry` creates the text appendix for a text entry component of a question.
+- `choice_text_from_response_column` in this context returns the choice text which corresponds to the text entry component of a specific question. 
+- `table_html_coded_comments` creates the text appendix corresponding to categorical breakdowns of a text entry response column, inserted to a question as "coded_comments". 
