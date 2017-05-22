@@ -31,7 +31,7 @@ get_setup()
 
 # the questions with text entry components can be determined using this command:
 which(sapply(questions, is_text_entry))
-[1] 1
+# [1] 1
 
 # update the questions in the blocks to be skipped
 questions[[1]][['verbatimSkip']] = TRUE
