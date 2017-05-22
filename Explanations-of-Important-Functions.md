@@ -64,3 +64,14 @@ Arguments:
 `get_coded_questions_and_blocks` is one of the first functions called by `get_setup()` because it combines the information that is contained separately in the csv data and the qsf data into questions and blocks which contain 
 the relevant information from each. The blocks start out in the qsf as lists of BlockElements, which reference QuestionIDs in the question BlockElements. This function inserts the actual questions from elsewhere in the QSF into this organized list of the blocks. Further, it takes the response data and through `link_responses_to_questions` it 
 inserts the relevant csv response columns into the correct questions. Throughout this process it is cleaning out trash questions and removing unsafe strings from the question text (like HTML), removing trash questions/blocks, and generally tidying up the data. Finally, it returns this list of blocks with questions and responses included in them, and it returns a list of questions including responses without any block structure. 
+
+
+## `tabelize_blocks`
+
+Arguments: 
+
+- `blocks`
+- `flow`
+- `include_block_headers`
+
+This function creates the results tables as a body of HTML text from the contents of the blocks. The body is constructed as a list, to which the descriptions and results tables (in HTML) for each question are appended. The survey's `flow` (an ordered list of block IDs), extracted from the survey using `flow_from_survey`, is optionally used to ensure that the questions are presented in the HTML in the same ordering as in the survey. If the flow is not passed to this question, the questions are presented in the HTML in the order they are in the blocks inside the QSF. In `tabelize_blocks` there are two nested loops: looping over the blocks, and within each, looping over the BlockElements. If `include_block_headers` is TRUE (by default or explicitly), then for each block a block header including the block's description is printed before that block's questions. Within these loops, questions [marked for skipping](https://github.com/ctesta01/QualtricsTools/wiki/Including-Excluding-a-Specific-Question) and Descriptive Box questions are skipped over. For those questions not skipped, the results of `question_description(blocks[[i]][['BlockElements']][[j]])` are appended to the list of HTML. After both loops finish, the HTML is unlisted and returned as a single HTML body of text. 
