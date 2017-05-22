@@ -24,18 +24,20 @@ make_text_appendices(output_dir='C:/Example/Path/Here/')
 
 Or, for example, if you want to only exclude the text entry component 
 of a question, the following code sample shows how to use the 
-`verbatimSkip` tag. 
+`verbatimSkip` tag to exclude a text entry question. 
 ```R
-# load a survey 
+# We load a survey. 
 get_setup()
 
-# the questions with text entry components can be determined using this command:
-qnum <- which(sapply(questions, is_text_entry))
+# We can see which questions are text entry questions in the survey as follows.
+which(sapply(questions, is_text_entry))
+# [1] 1
 
-# update the questions in the blocks to be skipped
-questions[[qnum]][['verbatimSkip']] = TRUE
+# We will skip the one text entry question in this survey, so that when 
+# we make the text appendices they are empty. 
+questions[[1]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
-# this output won't have any text entry questions
+# This output won't have any text entry questions.
 make_text_appendices(output_dir='C:/Example/Path/Here/')
 ```
