@@ -30,11 +30,10 @@ of a question, the following code sample shows how to use the
 get_setup()
 
 # the questions with text entry components can be determined using this command:
-which(sapply(questions, is_text_entry))
-# [1] 1
+qnum <- which(sapply(questions, is_text_entry))
 
 # update the questions in the blocks to be skipped
-questions[[1]][['verbatimSkip']] = TRUE
+questions[[qnum]][['verbatimSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # this output won't have any text entry questions
