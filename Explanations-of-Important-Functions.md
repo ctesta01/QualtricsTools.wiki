@@ -94,3 +94,5 @@ This function creates HTML text appendices, tabling each text entry component of
 - `table_non_text_entry` creates the text appendix for a text entry component of a question.
 - `choice_text_from_response_column` in this context returns the choice text which corresponds to the text entry component of a specific question. 
 - `table_html_coded_comments` creates the text appendix corresponding to categorical breakdowns of a text entry response column, inserted to a question as "coded_comments". 
+
+Using the above functions, the `text_appendices_table` function loops through the blocks and questions, selecting the text entry columns of the responses to each question, and then uses the appropriate tabling function to create and save each text appendix. 
