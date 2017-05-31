@@ -7,7 +7,7 @@ Below, I am showing the process for exporting data in the Insights platform for 
 
 [[http://i.imgur.com/DLSC2wc.png | width=400px]]
 
-[[http://i.imgur.com/rAwPHfk.png | width=400px]]
+[[http://i.imgur.com/aMus7uE.png | width=400px]]
 
 ---
 ### Data Export Tags
