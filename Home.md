@@ -1,50 +1,84 @@
-Welcome to the QualtricsTools wiki!
+# QualtricsTools 
 
-Please refer to some of the other guides in this wiki for purpose-specific instructions. Here, I'll give some example code and functions that one might find helpful. 
+QualtricsTools is an R package that automatically processes Qualtrics survey data into 
+reports showing the breakdowns of responses to each question. The package can create 
+question response reports, appendices of free responses, question 
+dictionaries, and even reports split into response based categories of respondents. 
+This package uses the R web-application framework [Shiny](https://shiny.rstudio.com/), 
+the universal document converter [Pandoc](http://pandoc.org/), 
+[Roxygen2](https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html) documentation, 
+and much more. 
 
-#### Installing and Running the Shiny App
-Before installing, you must install [R or Rstudio](https://www.rstudio.com/), [devtools](https://github.com/hadley/devtools), [Rtools](https://cran.r-project.org/bin/windows/Rtools/) (if you're on Windows), and [Pandoc](http://pandoc.org/). Follow the previous links, and there are directions on each page on how to install them. For Rtools with Windows, [please make sure Rtools is added to the `Path` environment variable](http://stackoverflow.com/a/29480538/3161979). After installing each of these, run the following commands in R:
+![A slideshow of the QualtricsTools web app](https://github.com/ctesta01/QualtricsTools/blob/master/pics/animation.gif?raw=true)
+
+## Installation
+Before installing, you must install [R or Rstudio](https://www.rstudio.com/), 
+[devtools](https://github.com/hadley/devtools), 
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/) (if you're on Windows), 
+and [Pandoc](http://pandoc.org/). For Rtools with Windows, 
+[please make sure Rtools is added to the `Path` environment variable](http://stackoverflow.com/a/29480538/3161979). 
+After installing each of the prerequisites, to install QualtricsTools run the following in R:
 
     devtools::install_github("ctesta01/QualtricsTools")
+    
+To run the Shiny app, load the package and then call the app() function.
+
     library(QualtricsTools)
     QualtricsTools::app()
 
-The QualtricsTools Shiny app should now be running! Enjoy!
+The QualtricsTools Shiny app should now be running! Enjoy. To update your version of QualtricsTools
+to the most recent version, run `devtools::install_github("ctesta01/QualtricsTools")` again.
 
-#### Updating
+## Most Useful Functions
 
-Just run `devtools::install_github("ctesta01/QualtricsTools")` again.
+Here are some of the most high level functions in the application. Be sure to `library(QualtricsTools)` before 
+trying to run any of these. Running these
+commands without parameters like as follows results in interactive prompts for the survey data and other settings
+in order to cut down on the need to repeatedly type or copy long file paths. 
+Check out the documentation for how to use each of these explicitly. 
 
-#### Generating Reports with Shiny
+    # Load and Process Survey Data into R
+    get_setup()
+    
+    # Start and run the Shiny app
+    app()
+    
+    # Create a Report of Question Results Tables
+    make_results_tables()
+    
+    # Create a Report of Text Appendices, for each free response part of the survey
+    make_text_appendices()
+    
 
-![better sample survey loaded into shiny](https://i.imgur.com/b4FwHZQ.png)
+## Usage and Reference Guides
 
-From the QualtricsTools Shiny application, a user can upload a Qualtrics Survey File (QSF) and the exported CSV responses from Qualtrics. If the CSV is from Insights, there are 3 header rows before the response data begins. If the response set is "Legacy" response data, the CSV uses 2 header rows. After uploading and setting the number of header rows, the application will automatically process the survey into four resources: results tables, a question dictionary, text appendices, and display logic. The results tables, text appendices, and display logic can be downloaded as a Microsoft Word document, and the question dictionary can be downloaded as a CSV. 
+The functionality of the web application and R package are documented in the following guides. Beyond this,
+almost all functions have Roxygen generated documentation which means that after running `library(QualtricsTools)`
+you can run `help(function)` or `?function` on any function in QualtricsTools to check out the Roxygen2 generated 
+documentation. 
 
-![example results tables](https://i.imgur.com/VFrIHLy.png)
+- How do I use the app?
+  - [The Shiny Web App](https://github.com/ctesta01/QualtricsTools/wiki/The-Shiny-Web-Application#explaining-the-shiny-app-components)
+  - [Running the App](https://github.com/ctesta01/QualtricsTools/wiki/Installing-and-Running-the-Shiny-App)
+  - [Usage Guidelines](https://github.com/ctesta01/QualtricsTools/wiki/Usage-Guidelines)
+- How do I use the R package?
+  - [Generating Results Tables](https://github.com/ctesta01/QualtricsTools/wiki/Generating-Results-Tables)
+  - [Generating Question Dictionaries](https://github.com/ctesta01/QualtricsTools/wiki/Generating-Question-Dictionaries)
+  - [Generating the Unprocessed Questions Dictionary](https://github.com/ctesta01/QualtricsTools/wiki/Uncodeable-Questions)
+  - [Generating Text Appendices](https://github.com/ctesta01/QualtricsTools/wiki/Generating-Text-Appendices)
+  - [Generating Survey Logic](https://github.com/ctesta01/QualtricsTools/wiki/Generating-Display-Logic)
+  - [Generating Split Reports by Responses](https://github.com/ctesta01/QualtricsTools/wiki/Split-Reports)
+  - [Reshaping for Tableau](https://github.com/ctesta01/QualtricsTools/wiki/Reshaping-Responses-for-Tableau)
+  - [Inserting Coded Comments into Text Appendices](https://github.com/ctesta01/QualtricsTools/wiki/Comment-Coding)
+  - [Including/Excluding  Questions from Reports](https://github.com/ctesta01/QualtricsTools/wiki/Including-Excluding-a-Specific-Question)
+  - [Processing a Specific Question](https://github.com/ctesta01/QualtricsTools/wiki/Processing-a-Specific-Question)
+  - [Using Pandoc to Export to Different Filetypes](https://github.com/ctesta01/QualtricsTools/wiki/Exporting-to-Different-Filetypes)
+- How does it work? (Reference)
+  - [Understanding the Qualtrics Survey File (QSF)](https://gist.github.com/ctesta01/d4255959dace01431fb90618d1e8c241)
+  - [The Package Source Code Layout](https://github.com/ctesta01/QualtricsTools/wiki/Source-Code-Layout)
+  - [The Shiny App's Code](https://github.com/ctesta01/QualtricsTools/wiki/The-Shiny-Web-Application#understanding-the-code)
 
-#### Manually Generating a Report
+## Frequently Asked Questions 
+Check out our [FAQ](https://github.com/ctesta01/QualtricsTools/wiki/Frequently-Asked-Questions) for more help.
 
-    survey <- ask_for_qsf()
-    responses <- ask_for_csv()
-    blocks <- blocks_from_survey(survey)
-    questions <- questions_from_survey(survey)
-    questions <- remove_trash_questions(questions, blocks)
-    questions <- clean_question_text(questions)
-    questions <- human_readable_qtype(questions)
-    blocks <- remove_trash_blocks(blocks)
-    questions <- link_responses_to_questions(questions, responses)
-    questions <- generate_results(questions)
-    blocks <- questions_into_blocks(questions, blocks)
-    results_tables <- tabelize_blocks(blocks)
-    docx_path <- html_to_docx(results_tables)
 
-The above code block is how one would go from start to finish manually using the package's functions to create a docx file containing the results tables for the survey. Of course the Shiny app included handles this automatically for you, but it's nice to see the sequence of events. 
-
-Remember, you can use `?QualtricsTools::function_name_goes_here` to get the package's documentation for a specific function.
-
-#### Most Helpful Functions
-
-- `get_setup` -- This function takes a couple different optional parameters, but the point is that it will ask you for the QSF, the CSV, automatically process them, and place the output in the global scope in R. 
-- `uncodeable_question_dictionary` -- This creates a question dictionary for only the questions that were not automatically processed. This has been useful for me in debugging the package as I've built it, and also in knowing what's missing from the output. There's a wiki entry on this, check it out!
-- `lean_responses` -- This function reshapes the responses into data where each row corresponds to an individual response, and each of the columns are descriptions of the question. This is really helpful for getting the data into a useable format for working in software like Tableau. 
