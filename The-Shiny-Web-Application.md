@@ -39,6 +39,8 @@ such as the survey using randomized or particularly convoluted flow).
 
 ## Sidebar
 
+![Sidebar](http://i.imgur.com/vNy6GJY.png)
+
 The sidebar contains a file uploader for the QSF and CSV file, 
 a checkbox to indicate the Qualtrics version used to create the data, 
 three tabs for "Processed Results," "Include/Exclude Responses," and "More
