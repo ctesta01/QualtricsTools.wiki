@@ -1,4 +1,6 @@
-# QualtricsTools 
+Welcome to the QualtricsTools wiki. 
+
+## What is QualtricsTools?
 
 QualtricsTools is an R package that automatically processes Qualtrics survey data into 
 reports showing the breakdowns of responses to each question. The package can create 
