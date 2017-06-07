@@ -26,7 +26,7 @@ After installing each of the prerequisites, to install QualtricsTools run the fo
 To run the Shiny app, load the package and then call the app() function.
 
     library(QualtricsTools)
-    QualtricsTools::app()
+    app()
 
 The QualtricsTools Shiny app should now be running! Enjoy. To update your version of QualtricsTools
 to the most recent version, run `devtools::install_github("ctesta01/QualtricsTools")` again.
