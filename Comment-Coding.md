@@ -7,8 +7,7 @@ Extra columns can come to the left of the "varname" column, but the Boolean cate
 ```R
 library(QualtricsTools)
 
-
-make_text_appendices_with_coded_comments(
+make_coded_comments(
   qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
   csv_path = "C:/Example/Path/to/ResponseFile.csv",
   headerrows = 3,
@@ -20,7 +19,7 @@ make_text_appendices_with_coded_comments(
 
 If adjustments to the survey are necessary before exporting the coded comments, 
 the survey data can be loaded through `get_setup`, edited and adjusted, 
-and then processed with coded comments through `generate_coded_comments`. 
+and then processed with coded comments through `make_coded_comments`. 
 
 ```R
 # Load and process the survey
@@ -33,7 +32,7 @@ questions[[1]][['qtSkip']] = TRUE
 blocks <- questions_into_blocks(questions, blocks)
 
 # Insert coded comments and render text appendices
-make_text_appendices_with_coded_comments(
+make_coded_comments(
     sheets_dir = "C:/Example/Directory/For/Coded/Comments",
     output_dir = "C:/Example/Path/Output Testing/",
     filename = "Testing Comment Coding.docx",
