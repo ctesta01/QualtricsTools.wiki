@@ -5,26 +5,33 @@ for studying the breakdown of responses across particular questions,
 surveyed demographics information, or other meta-data included
 in the Qualtrics response data. 
 
-The `make_split_results_tables`, `make_split
-The `split_respondents` function 
-allows users to create a list of `split_blocks` which contain
-lists of blocks including questions and responses, where the 
-responses have been filtered and subset into distinct 
-respondent groups. `create_merged_response_column` allows users
-to create a response column containing the information of 
-multiple other columns which can be used to split the respondents
-when more than one splitting criterion is necessary.
+The `make_split_results_tables`, `make_split_text_appendices`, 
+and `make_split_coded_comments` are all available for use 
+to create reports split into distinct respondent groups by their 
+responses to a specified response column or columns. 
 
-## Using `make_split_results_tables()`
+## Using `make_split_results_tables`
 
 ```R
 # The single function call works. However, it will output 
 # to a temporary file and may not be named what you'd like.
-make_split_results_tables(split_by='ColumnName')
+make_split_results_tables(split_by='column_name')
+
+# The make_split_* functions can take either a single 
+# column name or a list of them.
+make_split_results_tables(split_by=c('column_name_1', 'column_name_2'))
 
 # The function has many parameters which you may use. 
-make_split_results_tables
+make_split_results_tables(
+  qsf_path = "C:/Example/Path/to/SurveyFile.qsf",
+  csv_path = "C:/Example/Path/to/ResponseFile.csv",
+  headerrows = 3,
+  output_dir = "C:/Example/Path/Output Testing/",
+  split_by = "column_name",
+  n_threshold = 15)
 ```
+
+## Without Using `make_split_results_tables`
 
 ```R
 # Use get_setup or another method to import survey data into R.
