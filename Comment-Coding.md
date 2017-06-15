@@ -15,7 +15,7 @@ make_text_appendices_with_coded_comments(
   sheets_dir = "C:/Example/Directory/For/Coded/Comments",
   output_dir = "C:/Example/Path/Output Testing/",
   filename = "Testing Comment Coding.docx",
-  n_threshold = 5)
+  n_threshold = 15)
 ```
 
 If adjustments to the survey are necessary before exporting the coded comments, 
@@ -37,6 +37,6 @@ make_text_appendices_with_coded_comments(
     sheets_dir = "C:/Example/Directory/For/Coded/Comments",
     output_dir = "C:/Example/Path/Output Testing/",
     filename = "Testing Comment Coding.docx",
-    n_threshold = 5)
+    n_threshold = 15)
 
 ```
