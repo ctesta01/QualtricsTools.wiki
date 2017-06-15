@@ -3,7 +3,10 @@ particular subsets of respondents, namely those with matching
 responses in a particular column of response data. This can be used
 for studying the breakdown of responses across particular questions,
 surveyed demographics information, or other meta-data included
-in the Qualtrics response data. The `split_respondents` function 
+in the Qualtrics response data. 
+
+The `make_split_results_tables`, `make_split
+The `split_respondents` function 
 allows users to create a list of `split_blocks` which contain
 lists of blocks including questions and responses, where the 
 responses have been filtered and subset into distinct 
@@ -12,7 +15,16 @@ to create a response column containing the information of
 multiple other columns which can be used to split the respondents
 when more than one splitting criterion is necessary.
 
-## Basic Example
+## Using `make_split_results_tables()`
+
+```R
+# The single function call works. However, it will output 
+# to a temporary file and may not be named what you'd like.
+make_split_results_tables(split_by='ColumnName')
+
+# The function has many parameters which you may use. 
+make_split_results_tables
+```
 
 ```R
 # Use get_setup or another method to import survey data into R.
