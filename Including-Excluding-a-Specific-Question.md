@@ -1,3 +1,4 @@
+## qtSkip
 If you would like to generate a report with certain questions excluded, the following 
 code snippet produces results tables and text appendices without question one:
 
@@ -21,6 +22,7 @@ make_results_tables(output_dir='C:/Example/Path/Here/')
 make_text_appendices(output_dir='C:/Example/Path/Here/')
 ```
 
+## verbatimSkip
 
 Or, for example, if you want to only exclude the text entry component 
 of a question, the following code sample shows how to use the 
