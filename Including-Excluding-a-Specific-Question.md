@@ -43,3 +43,13 @@ blocks <- questions_into_blocks(questions, blocks)
 # This output won't have any text entry questions.
 make_text_appendices(output_dir='C:/Example/Path/Here/')
 ```
+
+For example, a potential application of verbatimSkip could be generating reports
+of coded comments without any verbatim comments text appendices. 
+```R
+get_setup()
+for (i in 1:length(questions)) questions[[i]][['verbatimSkip']] <- TRUE
+blocks <- questions_into_blocks(questions, blocks)
+make_coded_comments(
+  sheets_dir = "C:/Example/Path/to/Coded/Comment/Sheets/", 
+  output_dir = "C:/Example/Path/")
