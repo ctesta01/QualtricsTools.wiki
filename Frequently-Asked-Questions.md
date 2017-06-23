@@ -56,6 +56,10 @@ order the survey data, and it doesn't know what to do with more complex examples
 will have to be left to after outputting the data. 
 
 
+Q: The web browser says "File Not Found" or something similar when trying to download files from QualtricsTools. What's wrong? 
+
+A: Likely either Pandoc or Rtools is not installed, or not in the system's `$PATH` variable. Check the StackOverflow post [Create zip file: error running command “ ” had status 127](https://stackoverflow.com/questions/29129681/create-zip-file-error-running-command-had-status-127/29480538#29480538) for instructions on setting up Rtools correctly. For installing Pandoc check out their [Installing Pandoc](http://pandoc.org/installing.html) page. Note that in order to render PDFs you need to additionally install pdflatex. 
+
 Q: How do I get help on the functions in the QualtricsTools package? 
 
 A: [The R-project's recommended ways to get help](https://www.r-project.org/help.html) are a good place to get started, but in addition to these I suggest using the RStudio's Help viewer. If you've opened the package as an RStudio project, then you can also use the file/function search in RStudio's toolbar.
