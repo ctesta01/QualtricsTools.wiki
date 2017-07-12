@@ -4,31 +4,30 @@ Tableau significantly prefers long and lean data to bulky wide data. To translat
 Here, we're going to write the output to an XLS workbook. If you don't have WriteXLS, install it with `install.packages("WriteXLS")`. 
 
 ```R
-    library(QualtricsTools)
+library(QualtricsTools)
+get_setup(headerrows=3)
+lean_dict <- lean_responses(blocks, responses)
+qdict <- create_response_column_dictionary(blocks, flow_from_survey(survey), original_first_rows[1,])
+panel_df <- create_panel_data(c("V10", "q1_favorite"), responses, lean_dict, qdict)
 
-    get_setup(headerrows=3)
-    lean_dict <- lean_responses(blocks, responses)
-    qdict <- create_response_column_dictionary(blocks, flow_from_survey(survey), original_first_rows[1,])
-    panel_df <- create_panel_data(c("V10", "q1_favorite"), responses, lean_dict, qdict)
+# Here we use fwrite over write.csv because fwrite takes advantage of a 
+# computer having multiple cores. The vast majority of modern computers do have
+# multiple cores, and so fwrite often performs significantly better than write.csv.
+# fwrite is from the data.table package which may need to be installed.
 
-    # Here we use fwrite over write.csv because fwrite takes advantage of a 
-    # computer having multiple cores. The vast majority of modern computers do have
-    # multiple cores, and so fwrite often performs significantly better than write.csv.
-    # fwrite is from the data.table package which may need to be installed.
+if(!require('data.table')) { install.packages('data.table') } # Ensure data.table is installed.
+library('data.table') # Load data.table package for the fwrite function.
+fwrite(x = lean_dict, file = "C:/Users/username/Desktop/lean_dictionary.csv", row.names=FALSE)
+fwrite(x = qdict, file = "C:/Users/username/Desktop/question_dictionary.csv", row.names=FALSE)
+fwrite(x = panel_df, file = "C:/Users/username/Desktop/panel_data.csv", row.names=FALSE)
 
-    if(!require('data.table')) { install.packages('data.table') } # Ensure data.table is installed.
-    library('data.table') # Load data.table package for the fwrite function.
-    fwrite(x = lean_dict, file = "C:/Users/username/Desktop/lean_dictionary.csv", row.names=FALSE)
-    fwrite(x = qdict, file = "C:/Users/username/Desktop/question_dictionary.csv", row.names=FALSE)
-    fwrite(x = panel_df, file = "C:/Users/username/Desktop/panel_data.csv", row.names=FALSE)
-
-    # While we can use WriteXLS, fwrite and write.csv are more reliable options because 
-    # Excel files can only support up to a finite number of rows where as CSVs are much less
-    # limited in length. Here is an example of how to write an Excel file with three sheets containing 
-    # each of these documents.
-    if(!require('WriteXLS')) { install.packages('WriteXLS') } # Ensure WriteXLS is installed.    
-    library(WriteXLS)    
-    WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/oirera01/Documents/example_long_and_lean.xls")
+# While we can use WriteXLS, fwrite and write.csv are more reliable options because 
+# Excel files can only support up to a finite number of rows where as CSVs are much less
+# limited in length. Here is an example of how to write an Excel file with three sheets containing 
+# each of these documents.
+if(!require('WriteXLS')) { install.packages('WriteXLS') } # Ensure WriteXLS is installed.    
+library(WriteXLS)    
+WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/oirera01/Documents/example_long_and_lean.xls")
 ```
 
 
