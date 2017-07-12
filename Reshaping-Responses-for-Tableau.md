@@ -3,12 +3,12 @@ Tableau significantly prefers long and lean data to bulky wide data. To translat
 (If you're using Insights, use `headerrows=3`. If you're using legacy data, use `headerrows=2`). 
 Here, we're going to write the output to an XLS workbook. If you don't have WriteXLS, install it with `install.packages("WriteXLS")`. 
 
+```R
     library(QualtricsTools)
-    library(WriteXLS)
 
     get_setup(headerrows=3)
     lean_dict <- lean_responses(blocks, responses)
-    qdict <- create_response_column_dictionary(blocks, original_first_rows[1,])
+    qdict <- create_response_column_dictionary(blocks, flow_from_survey(survey), original_first_rows[1,])
     panel_df <- create_panel_data(c("V10", "q1_favorite"), responses, lean_dict, qdict)
 
     # Here we use fwrite over write.csv because fwrite takes advantage of a 
@@ -26,7 +26,10 @@ Here, we're going to write the output to an XLS workbook. If you don't have Writ
     # Excel files can only support up to a finite number of rows where as CSVs are much less
     # limited in length. Here is an example of how to write an Excel file with three sheets containing 
     # each of these documents.
+    if(!require('WriteXLS')) { install.packages('WriteXLS') } # Ensure WriteXLS is installed.    
+    library(WriteXLS)    
     WriteXLS(c("lean_dict", "qdict", "panel_df"), ExcelFileName = "C:/Users/oirera01/Documents/example_long_and_lean.xls")
+```
 
 
 This outputs a workbook with three sheets:
