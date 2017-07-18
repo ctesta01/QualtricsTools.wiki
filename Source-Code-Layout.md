@@ -21,7 +21,7 @@ and include them as "Coded Comments" tables in the Text Appendices portion
 of the generated report.  
 
   - `directory_get_coded_comment_sheets`
-  - `get_coded_comment_sheets`
+  - `get_coded_comment_sheet`
   - `format_coded_comments`
   - `format_coded_comment_sheets`
   - `merge_split_column_into_comment_sheet`
